@@ -48,6 +48,30 @@ Thumbs.db
 # Backup files
 *_backup.*
 *_old.*
+index_old_backup.html
 
 # Jupyter Notebook
 .ipynb_checkpoints
+
+# Unnecessary data files (keep only cleaned version)
+amazon_laptops.csv
+amazon_mobiles.json
+croma_laptops.json
+croma_limited.csv
+flipkart_laptops.json
+flipkart_mobiles.json
+reliance_laptops.csv
+reliance_mobiles.json
+products.csv
+products.json
+products_filled.csv
+cleaned_products.csv
+
+# Keep only essential files
+# products_cleaned.csv (main data)
+# app.py (backend)
+# index.html (frontend)
+# requirements.txt
+# runtime.txt
+# README.md
+# .gitignore
