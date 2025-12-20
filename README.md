@@ -4,12 +4,14 @@
 
 ### *Your Ultimate Product Price Comparison Platform*
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://smartcompare.onrender.com)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://smartcompare-erym.onrender.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?style=for-the-badge&logo=github)](https://github.com/NikhilChaurasiya01/SmartCompare)
 [![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge&logo=python)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.0-green?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com/)
 
 *Compare prices across Amazon, Flipkart, Croma & Reliance Digital - Find the best deals on laptops and mobiles!*
+
+**🌐 [View Live Demo](https://smartcompare-erym.onrender.com) 🚀**
 
 [Features](#-features) • [Demo](#-demo) • [Installation](#-installation) • [Tech Stack](#-tech-stack) • [API](#-api-endpoints)
 
@@ -97,7 +99,7 @@
 
 ## 🎯 Demo
 
-### Try it live: [SmartCompare Demo](https://smartcompare.onrender.com)
+### 🌐 **Live Application:** [https://smartcompare-erym.onrender.com](https://smartcompare-erym.onrender.com)
 
 **Quick Tour:**
 1. 🔍 Search for any laptop or mobile
@@ -105,6 +107,8 @@
 3. ⚖️ Select products to compare (checkbox)
 4. 💰 Find the best deal!
 5. ❤️ Save favorites to wishlist
+
+> **Note:** First load may take 30-60 seconds as the free tier spins up. Subsequent requests are fast!
 
 ---
 
