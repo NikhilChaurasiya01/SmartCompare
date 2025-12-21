@@ -53,7 +53,7 @@ index_old_backup.html
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# Unnecessary data files (keep only cleaned version)
+# Unnecessary raw data files (keep only products_cleaned.csv)
 amazon_laptops.csv
 amazon_mobiles.json
 croma_laptops.json
@@ -66,12 +66,4 @@ products.csv
 products.json
 products_filled.csv
 cleaned_products.csv
-
-# Keep only essential files
-# products_cleaned.csv (main data)
-# app.py (backend)
-# index.html (frontend)
-# requirements.txt
-# runtime.txt
-# README.md
-# .gitignore
+cleaning code for project product.ipynb
