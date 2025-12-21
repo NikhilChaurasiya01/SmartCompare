@@ -167,233 +167,254 @@ standard_cols = ['retailer', 'category', 'product_name', 'price', 'mrp', 'discou
                  'image_url', 'rating', 'reviews', 'offer', 'delivery', 'brand', 'model', 
                  'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']
 
-# Process each file
-# Reliance Laptops
-df_reliance_laptops = pd.read_csv('reliance_laptops.csv')
-df_reliance_laptops = find_and_rename_url_column(df_reliance_laptops)
-df_reliance_laptops = find_and_rename_image_url_column(df_reliance_laptops)
-product_name_col = find_product_name_column(df_reliance_laptops)
-df_reliance_laptops = df_reliance_laptops.rename(columns={product_name_col: 'product_name'})
-df_reliance_laptops[['price', 'discount']] = df_reliance_laptops['price'].apply(lambda x: pd.Series(parse_price_str(x)))
-df_reliance_laptops['retailer'] = 'Reliance'
-df_reliance_laptops['category'] = 'laptops'
-df_reliance_laptops['mrp'] = None
-df_reliance_laptops['rating'] = None
-df_reliance_laptops['reviews'] = None
-df_reliance_laptops['offer'] = None
-df_reliance_laptops['delivery'] = None
-details = df_reliance_laptops['product_name'].apply(extract_product_details)
-for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
-    df_reliance_laptops[col] = details.apply(lambda x: x[col])
-for col in standard_cols:
-    if col not in df_reliance_laptops.columns:
-        df_reliance_laptops[col] = None
-df_reliance_laptops = df_reliance_laptops[standard_cols]
+def load_and_process_data():
+    """Load and process all data files. Only run if needed."""
+    import os
+    
+    # Get the directory where this script is located
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    
+    # Check if processed data already exists
+    if os.path.exists(os.path.join(base_dir, 'products.csv')):
+        print("✓ Processed data already exists. Skipping data loading.")
+        return
+    
+    print("⚙ Processing data files...")
+    
+    # Process each file
+    # Reliance Laptops
+    df_reliance_laptops = pd.read_csv(os.path.join(base_dir, 'reliance_laptops.csv'))
+    df_reliance_laptops = find_and_rename_url_column(df_reliance_laptops)
+    df_reliance_laptops = find_and_rename_image_url_column(df_reliance_laptops)
+    product_name_col = find_product_name_column(df_reliance_laptops)
+    df_reliance_laptops = df_reliance_laptops.rename(columns={product_name_col: 'product_name'})
+    df_reliance_laptops[['price', 'discount']] = df_reliance_laptops['price'].apply(lambda x: pd.Series(parse_price_str(x)))
+    df_reliance_laptops['retailer'] = 'Reliance'
+    df_reliance_laptops['category'] = 'laptops'
+    df_reliance_laptops['mrp'] = None
+    df_reliance_laptops['rating'] = None
+    df_reliance_laptops['reviews'] = None
+    df_reliance_laptops['offer'] = None
+    df_reliance_laptops['delivery'] = None
+    details = df_reliance_laptops['product_name'].apply(extract_product_details)
+    for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
+        df_reliance_laptops[col] = details.apply(lambda x: x[col])
+    for col in standard_cols:
+        if col not in df_reliance_laptops.columns:
+            df_reliance_laptops[col] = None
+    df_reliance_laptops = df_reliance_laptops[standard_cols]
 
-# Reliance Mobiles
-df_reliance_mobiles = pd.read_json('reliance_mobiles.json')
-df_reliance_mobiles = find_and_rename_url_column(df_reliance_mobiles)
-df_reliance_mobiles = find_and_rename_image_url_column(df_reliance_mobiles)
-product_name_col = find_product_name_column(df_reliance_mobiles)
-df_reliance_mobiles = df_reliance_mobiles.rename(columns={product_name_col: 'product_name'})
-df_reliance_mobiles['price'] = df_reliance_mobiles['price'].apply(parse_price)
-df_reliance_mobiles['mrp'] = df_reliance_mobiles['mrp'].apply(parse_price)
-df_reliance_mobiles['discount'] = df_reliance_mobiles['discount'].apply(parse_discount)
-df_reliance_mobiles['retailer'] = 'Reliance'
-df_reliance_mobiles['category'] = 'mobiles'
-df_reliance_mobiles['rating'] = None
-df_reliance_mobiles['reviews'] = None
-df_reliance_mobiles['offer'] = None
-df_reliance_mobiles['delivery'] = None
-details = df_reliance_mobiles['product_name'].apply(extract_product_details)
-for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
-    df_reliance_mobiles[col] = details.apply(lambda x: x[col])
-for col in standard_cols:
-    if col not in df_reliance_mobiles.columns:
-        df_reliance_mobiles[col] = None
-df_reliance_mobiles = df_reliance_mobiles[standard_cols]
+    # Reliance Mobiles
+    df_reliance_mobiles = pd.read_json(os.path.join(base_dir, 'reliance_mobiles.json'))
+    df_reliance_mobiles = find_and_rename_url_column(df_reliance_mobiles)
+    df_reliance_mobiles = find_and_rename_image_url_column(df_reliance_mobiles)
+    product_name_col = find_product_name_column(df_reliance_mobiles)
+    df_reliance_mobiles = df_reliance_mobiles.rename(columns={product_name_col: 'product_name'})
+    df_reliance_mobiles['price'] = df_reliance_mobiles['price'].apply(parse_price)
+    df_reliance_mobiles['mrp'] = df_reliance_mobiles['mrp'].apply(parse_price)
+    df_reliance_mobiles['discount'] = df_reliance_mobiles['discount'].apply(parse_discount)
+    df_reliance_mobiles['retailer'] = 'Reliance'
+    df_reliance_mobiles['category'] = 'mobiles'
+    df_reliance_mobiles['rating'] = None
+    df_reliance_mobiles['reviews'] = None
+    df_reliance_mobiles['offer'] = None
+    df_reliance_mobiles['delivery'] = None
+    details = df_reliance_mobiles['product_name'].apply(extract_product_details)
+    for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
+        df_reliance_mobiles[col] = details.apply(lambda x: x[col])
+    for col in standard_cols:
+        if col not in df_reliance_mobiles.columns:
+            df_reliance_mobiles[col] = None
+    df_reliance_mobiles = df_reliance_mobiles[standard_cols]
 
-# Amazon Laptops
-df_amazon_laptops = pd.read_csv('amazon_laptops.csv')
-df_amazon_laptops = find_and_rename_url_column(df_amazon_laptops)
-df_amazon_laptops = find_and_rename_image_url_column(df_amazon_laptops)
-product_name_col = find_product_name_column(df_amazon_laptops)
-df_amazon_laptops = df_amazon_laptops.rename(columns={product_name_col: 'product_name'})
-df_amazon_laptops[['price', 'discount']] = df_amazon_laptops['price'].apply(lambda x: pd.Series(parse_price_str(x)))
-df_amazon_laptops['retailer'] = 'Amazon'
-df_amazon_laptops['category'] = 'laptops'
-df_amazon_laptops['mrp'] = None
-df_amazon_laptops['rating'] = None
-df_amazon_laptops['reviews'] = None
-df_amazon_laptops['offer'] = None
-df_amazon_laptops['delivery'] = None
-details = df_amazon_laptops['product_name'].apply(extract_product_details)
-for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
-    df_amazon_laptops[col] = details.apply(lambda x: x[col])
-for col in standard_cols:
-    if col not in df_amazon_laptops.columns:
-        df_amazon_laptops[col] = None
-df_amazon_laptops = df_amazon_laptops[standard_cols]
+    # Amazon Laptops
+    df_amazon_laptops = pd.read_csv(os.path.join(base_dir, 'amazon_laptops.csv'))
+    df_amazon_laptops = find_and_rename_url_column(df_amazon_laptops)
+    df_amazon_laptops = find_and_rename_image_url_column(df_amazon_laptops)
+    product_name_col = find_product_name_column(df_amazon_laptops)
+    df_amazon_laptops = df_amazon_laptops.rename(columns={product_name_col: 'product_name'})
+    df_amazon_laptops[['price', 'discount']] = df_amazon_laptops['price'].apply(lambda x: pd.Series(parse_price_str(x)))
+    df_amazon_laptops['retailer'] = 'Amazon'
+    df_amazon_laptops['category'] = 'laptops'
+    df_amazon_laptops['mrp'] = None
+    df_amazon_laptops['rating'] = None
+    df_amazon_laptops['reviews'] = None
+    df_amazon_laptops['offer'] = None
+    df_amazon_laptops['delivery'] = None
+    details = df_amazon_laptops['product_name'].apply(extract_product_details)
+    for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
+        df_amazon_laptops[col] = details.apply(lambda x: x[col])
+    for col in standard_cols:
+        if col not in df_amazon_laptops.columns:
+            df_amazon_laptops[col] = None
+    df_amazon_laptops = df_amazon_laptops[standard_cols]
 
-# Amazon Mobiles
-df_amazon_mobiles = pd.read_json('amazon_mobiles.json')
-df_amazon_mobiles = find_and_rename_url_column(df_amazon_mobiles)
-df_amazon_mobiles = find_and_rename_image_url_column(df_amazon_mobiles)
-product_name_col = find_product_name_column(df_amazon_mobiles)
-df_amazon_mobiles = df_amazon_mobiles.rename(columns={product_name_col: 'product_name'})
-df_amazon_mobiles['price'] = df_amazon_mobiles['price'].apply(parse_price)
-df_amazon_mobiles['rating'] = pd.to_numeric(df_amazon_mobiles['rating'], errors='coerce')
-df_amazon_mobiles['reviews'] = pd.to_numeric(df_amazon_mobiles['reviews'], errors='coerce')
-df_amazon_mobiles['retailer'] = 'Amazon'
-df_amazon_mobiles['category'] = 'mobiles'
-df_amazon_mobiles['mrp'] = None
-df_amazon_mobiles['discount'] = None
-df_amazon_mobiles['offer'] = None
-df_amazon_mobiles['delivery'] = None
-details = df_amazon_mobiles['product_name'].apply(extract_product_details)
-for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
-    df_amazon_mobiles[col] = details.apply(lambda x: x[col])
-for col in standard_cols:
-    if col not in df_amazon_mobiles.columns:
-        df_amazon_mobiles[col] = None
-df_amazon_mobiles = df_amazon_mobiles[standard_cols]
+    # Amazon Mobiles
+    df_amazon_mobiles = pd.read_json(os.path.join(base_dir, 'amazon_mobiles.json'))
+    df_amazon_mobiles = find_and_rename_url_column(df_amazon_mobiles)
+    df_amazon_mobiles = find_and_rename_image_url_column(df_amazon_mobiles)
+    product_name_col = find_product_name_column(df_amazon_mobiles)
+    df_amazon_mobiles = df_amazon_mobiles.rename(columns={product_name_col: 'product_name'})
+    df_amazon_mobiles['price'] = df_amazon_mobiles['price'].apply(parse_price)
+    df_amazon_mobiles['rating'] = pd.to_numeric(df_amazon_mobiles['rating'], errors='coerce')
+    df_amazon_mobiles['reviews'] = pd.to_numeric(df_amazon_mobiles['reviews'], errors='coerce')
+    df_amazon_mobiles['retailer'] = 'Amazon'
+    df_amazon_mobiles['category'] = 'mobiles'
+    df_amazon_mobiles['mrp'] = None
+    df_amazon_mobiles['discount'] = None
+    df_amazon_mobiles['offer'] = None
+    df_amazon_mobiles['delivery'] = None
+    details = df_amazon_mobiles['product_name'].apply(extract_product_details)
+    for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
+        df_amazon_mobiles[col] = details.apply(lambda x: x[col])
+    for col in standard_cols:
+        if col not in df_amazon_mobiles.columns:
+            df_amazon_mobiles[col] = None
+    df_amazon_mobiles = df_amazon_mobiles[standard_cols]
 
-# Croma Mobiles
-df_croma_mobiles = pd.read_csv('croma_limited.csv')
-df_croma_mobiles = find_and_rename_url_column(df_croma_mobiles)
-df_croma_mobiles = find_and_rename_image_url_column(df_croma_mobiles, possible_image_url_names=['image'])
-df_croma_mobiles = df_croma_mobiles.rename(columns={'name': 'product_name'})
-df_croma_mobiles['price'] = df_croma_mobiles['price'].apply(parse_price)
-df_croma_mobiles['rating'] = pd.to_numeric(df_croma_mobiles['rating'], errors='coerce')
-df_croma_mobiles['retailer'] = 'Croma'
-df_croma_mobiles['category'] = 'mobiles'
-df_croma_mobiles['mrp'] = None
-df_croma_mobiles['discount'] = None
-df_croma_mobiles['reviews'] = None
-df_croma_mobiles['offer'] = None
-df_croma_mobiles['delivery'] = None
-details = df_croma_mobiles['product_name'].apply(extract_product_details)
-for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
-    df_croma_mobiles[col] = details.apply(lambda x: x[col])
-for col in standard_cols:
-    if col not in df_croma_mobiles.columns:
-        df_croma_mobiles[col] = None
-df_croma_mobiles = df_croma_mobiles[standard_cols]
+    # Croma Mobiles
+    df_croma_mobiles = pd.read_csv(os.path.join(base_dir, 'croma_limited.csv'))
+    df_croma_mobiles = find_and_rename_url_column(df_croma_mobiles)
+    df_croma_mobiles = find_and_rename_image_url_column(df_croma_mobiles, possible_image_url_names=['image'])
+    df_croma_mobiles = df_croma_mobiles.rename(columns={'name': 'product_name'})
+    df_croma_mobiles['price'] = df_croma_mobiles['price'].apply(parse_price)
+    df_croma_mobiles['rating'] = pd.to_numeric(df_croma_mobiles['rating'], errors='coerce')
+    df_croma_mobiles['retailer'] = 'Croma'
+    df_croma_mobiles['category'] = 'mobiles'
+    df_croma_mobiles['mrp'] = None
+    df_croma_mobiles['discount'] = None
+    df_croma_mobiles['reviews'] = None
+    df_croma_mobiles['offer'] = None
+    df_croma_mobiles['delivery'] = None
+    details = df_croma_mobiles['product_name'].apply(extract_product_details)
+    for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
+        df_croma_mobiles[col] = details.apply(lambda x: x[col])
+    for col in standard_cols:
+        if col not in df_croma_mobiles.columns:
+            df_croma_mobiles[col] = None
+    df_croma_mobiles = df_croma_mobiles[standard_cols]
 
-# Flipkart Mobiles
-df_flipkart_mobiles = pd.read_json('flipkart_mobiles.json')
-df_flipkart_mobiles = find_and_rename_url_column(df_flipkart_mobiles)
-df_flipkart_mobiles = find_and_rename_image_url_column(df_flipkart_mobiles)
-product_name_col = find_product_name_column(df_flipkart_mobiles)
-df_flipkart_mobiles = df_flipkart_mobiles.rename(columns={product_name_col: 'product_name'})
-df_flipkart_mobiles['price'] = df_flipkart_mobiles['price'].apply(parse_price)
-df_flipkart_mobiles['rating'] = pd.to_numeric(df_flipkart_mobiles['rating'], errors='coerce')
-df_flipkart_mobiles['retailer'] = 'Flipkart'
-df_flipkart_mobiles['category'] = 'mobiles'
-df_flipkart_mobiles['mrp'] = None
-df_flipkart_mobiles['discount'] = None
-df_flipkart_mobiles['reviews'] = None
-df_flipkart_mobiles['offer'] = None
-df_flipkart_mobiles['delivery'] = None
-details = df_flipkart_mobiles['product_name'].apply(extract_product_details)
-for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
-    df_flipkart_mobiles[col] = details.apply(lambda x: x[col])
-for col in standard_cols:
-    if col not in df_flipkart_mobiles.columns:
-        df_flipkart_mobiles[col] = None
-df_flipkart_mobiles = df_flipkart_mobiles[standard_cols]
+    # Flipkart Mobiles
+    df_flipkart_mobiles = pd.read_json(os.path.join(base_dir, 'flipkart_mobiles.json'))
+    df_flipkart_mobiles = find_and_rename_url_column(df_flipkart_mobiles)
+    df_flipkart_mobiles = find_and_rename_image_url_column(df_flipkart_mobiles)
+    product_name_col = find_product_name_column(df_flipkart_mobiles)
+    df_flipkart_mobiles = df_flipkart_mobiles.rename(columns={product_name_col: 'product_name'})
+    df_flipkart_mobiles['price'] = df_flipkart_mobiles['price'].apply(parse_price)
+    df_flipkart_mobiles['rating'] = pd.to_numeric(df_flipkart_mobiles['rating'], errors='coerce')
+    df_flipkart_mobiles['retailer'] = 'Flipkart'
+    df_flipkart_mobiles['category'] = 'mobiles'
+    df_flipkart_mobiles['mrp'] = None
+    df_flipkart_mobiles['discount'] = None
+    df_flipkart_mobiles['reviews'] = None
+    df_flipkart_mobiles['offer'] = None
+    df_flipkart_mobiles['delivery'] = None
+    details = df_flipkart_mobiles['product_name'].apply(extract_product_details)
+    for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
+        df_flipkart_mobiles[col] = details.apply(lambda x: x[col])
+    for col in standard_cols:
+        if col not in df_flipkart_mobiles.columns:
+            df_flipkart_mobiles[col] = None
+    df_flipkart_mobiles = df_flipkart_mobiles[standard_cols]
 
-# Flipkart Laptops
-df_flipkart_laptops = pd.read_json('flipkart_laptops.json')
-df_flipkart_laptops = find_and_rename_url_column(df_flipkart_laptops)
-df_flipkart_laptops = find_and_rename_image_url_column(df_flipkart_laptops)
-product_name_col = find_product_name_column(df_flipkart_laptops)
-df_flipkart_laptops = df_flipkart_laptops.rename(columns={product_name_col: 'product_name'})
-df_flipkart_laptops['price'] = df_flipkart_laptops['price'].apply(parse_price)
-df_flipkart_laptops['rating'] = pd.to_numeric(df_flipkart_laptops['rating'], errors='coerce')
-df_flipkart_laptops['retailer'] = 'Flipkart'
-df_flipkart_laptops['category'] = 'laptops'
-df_flipkart_laptops['mrp'] = None
-df_flipkart_laptops['discount'] = None
-df_flipkart_laptops['reviews'] = None
-df_flipkart_laptops['offer'] = None
-df_flipkart_laptops['delivery'] = None
-details = df_flipkart_laptops['product_name'].apply(extract_product_details)
-for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
-    df_flipkart_laptops[col] = details.apply(lambda x: x[col])
-for col in standard_cols:
-    if col not in df_flipkart_laptops.columns:
-        df_flipkart_laptops[col] = None
-df_flipkart_laptops = df_flipkart_laptops[standard_cols]
+    # Flipkart Laptops
+    df_flipkart_laptops = pd.read_json(os.path.join(base_dir, 'flipkart_laptops.json'))
+    df_flipkart_laptops = find_and_rename_url_column(df_flipkart_laptops)
+    df_flipkart_laptops = find_and_rename_image_url_column(df_flipkart_laptops)
+    product_name_col = find_product_name_column(df_flipkart_laptops)
+    df_flipkart_laptops = df_flipkart_laptops.rename(columns={product_name_col: 'product_name'})
+    df_flipkart_laptops['price'] = df_flipkart_laptops['price'].apply(parse_price)
+    df_flipkart_laptops['rating'] = pd.to_numeric(df_flipkart_laptops['rating'], errors='coerce')
+    df_flipkart_laptops['retailer'] = 'Flipkart'
+    df_flipkart_laptops['category'] = 'laptops'
+    df_flipkart_laptops['mrp'] = None
+    df_flipkart_laptops['discount'] = None
+    df_flipkart_laptops['reviews'] = None
+    df_flipkart_laptops['offer'] = None
+    df_flipkart_laptops['delivery'] = None
+    details = df_flipkart_laptops['product_name'].apply(extract_product_details)
+    for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
+        df_flipkart_laptops[col] = details.apply(lambda x: x[col])
+    for col in standard_cols:
+        if col not in df_flipkart_laptops.columns:
+            df_flipkart_laptops[col] = None
+    df_flipkart_laptops = df_flipkart_laptops[standard_cols]
 
-# Croma Laptops
-df_croma_laptops = pd.read_json('croma_laptops.json')
-df_croma_laptops = find_and_rename_url_column(df_croma_laptops)
-df_croma_laptops = find_and_rename_image_url_column(df_croma_laptops)
-product_name_col = find_product_name_column(df_croma_laptops)
-df_croma_laptops = df_croma_laptops.rename(columns={product_name_col: 'product_name'})
-df_croma_laptops['price'] = df_croma_laptops['current_price'].apply(parse_price)
-df_croma_laptops['mrp'] = df_croma_laptops['original_price'].apply(parse_price)
-df_croma_laptops['discount'] = df_croma_laptops['discount'].apply(parse_discount)
-df_croma_laptops['rating'] = pd.to_numeric(df_croma_laptops['rating'], errors='coerce')
-df_croma_laptops['reviews'] = pd.to_numeric(df_croma_laptops['reviews'], errors='coerce')
-df_croma_laptops['offer'] = df_croma_laptops['offer']
-df_croma_laptops['delivery'] = df_croma_laptops['delivery']
-df_croma_laptops['retailer'] = 'Croma'
-df_croma_laptops['category'] = 'laptops'
-details = df_croma_laptops['product_name'].apply(extract_product_details)
-for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
-    df_croma_laptops[col] = details.apply(lambda x: x[col])
-for col in standard_cols:
-    if col not in df_croma_laptops.columns:
-        df_croma_laptops[col] = None
-df_croma_laptops = df_croma_laptops[standard_cols]
+    # Croma Laptops
+    df_croma_laptops = pd.read_json(os.path.join(base_dir, 'croma_laptops.json'))
+    df_croma_laptops = find_and_rename_url_column(df_croma_laptops)
+    df_croma_laptops = find_and_rename_image_url_column(df_croma_laptops)
+    product_name_col = find_product_name_column(df_croma_laptops)
+    df_croma_laptops = df_croma_laptops.rename(columns={product_name_col: 'product_name'})
+    df_croma_laptops['price'] = df_croma_laptops['current_price'].apply(parse_price)
+    df_croma_laptops['mrp'] = df_croma_laptops['original_price'].apply(parse_price)
+    df_croma_laptops['discount'] = df_croma_laptops['discount'].apply(parse_discount)
+    df_croma_laptops['rating'] = pd.to_numeric(df_croma_laptops['rating'], errors='coerce')
+    df_croma_laptops['reviews'] = pd.to_numeric(df_croma_laptops['reviews'], errors='coerce')
+    df_croma_laptops['offer'] = df_croma_laptops['offer']
+    df_croma_laptops['delivery'] = df_croma_laptops['delivery']
+    df_croma_laptops['retailer'] = 'Croma'
+    df_croma_laptops['category'] = 'laptops'
+    details = df_croma_laptops['product_name'].apply(extract_product_details)
+    for col in ['brand', 'model', 'storage', 'ram', 'color', 'processor', 'screen_size', 'os', 'variants']:
+        df_croma_laptops[col] = details.apply(lambda x: x[col])
+    for col in standard_cols:
+        if col not in df_croma_laptops.columns:
+            df_croma_laptops[col] = None
+    df_croma_laptops = df_croma_laptops[standard_cols]
 
-# Concatenate all dataframes
-all_df = pd.concat([
-    df_reliance_laptops,
-    df_reliance_mobiles,
-    df_amazon_laptops,
-    df_amazon_mobiles,
-    df_croma_mobiles,
-    df_flipkart_mobiles,
-    df_flipkart_laptops,
-    df_croma_laptops
-], ignore_index=True)
+    # Concatenate all dataframes
+    all_df = pd.concat([
+        df_reliance_laptops,
+        df_reliance_mobiles,
+        df_amazon_laptops,
+        df_amazon_mobiles,
+        df_croma_mobiles,
+        df_flipkart_mobiles,
+        df_flipkart_laptops,
+        df_croma_laptops
+    ], ignore_index=True)
 
-# Convert to list of dicts
-products = all_df.to_dict(orient='records')
+    # Convert to list of dicts
+    products = all_df.to_dict(orient='records')
 
-# Save the data as JSON
-with open('products.json', 'w') as json_file:
-    json.dump(products, json_file, indent=4)
+    # Save the data as JSON
+    with open(os.path.join(base_dir, 'products.json'), 'w') as json_file:
+        json.dump(products, json_file, indent=4)
 
-# Convert the list of dictionaries back to a DataFrame
-df = pd.DataFrame(products)
+    # Convert the list of dictionaries back to a DataFrame
+    df = pd.DataFrame(products)
 
-# Save the data as CSV
-df.to_csv('products.csv', index=False)
+    # Save the data as CSV
+    df.to_csv(os.path.join(base_dir, 'products.csv'), index=False)
 
-print("Data saved as products.json and products.csv")
+    print("✓ Data saved as products.json and products.csv")
+
+
 app = Flask(__name__)
 CORS(app)  # Enable CORS for frontend access
 
 @app.route('/')
 def index():
-    return send_file('index.html')
+    import os
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    return send_file(os.path.join(base_dir, 'index.html'))
 
 @app.route('/api/products', methods=['GET'])
 def get_products():
     try:
+        import os
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        
         # Try to load cleaned data first
         try:
-            df = pd.read_csv('products_cleaned.csv')
+            df = pd.read_csv(os.path.join(base_dir, 'products_cleaned.csv'))
             # Filter only laptops and mobiles
             df = df[df['category'].isin(['laptops', 'mobiles'])]
             print(f"✓ Loaded cleaned data: {len(df)} products (laptops & mobiles only)")
         except FileNotFoundError:
             # Fallback to original file
-            df = pd.read_csv('products_filled.csv')
+            df = pd.read_csv(os.path.join(base_dir, 'products_filled.csv'))
             # Filter only laptops and mobiles
             df = df[df['category'].isin(['laptops', 'mobiles'])]
             print(f"✓ Loaded original data: {len(df)} products (laptops & mobiles only)")
@@ -526,7 +547,10 @@ def get_products():
 @app.route('/api/stats')
 def get_stats():
     try:
-        df = pd.read_csv('products_cleaned.csv')
+        import os
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        
+        df = pd.read_csv(os.path.join(base_dir, 'products_cleaned.csv'))
         # Filter only laptops and mobiles
         df = df[df['category'].isin(['laptops', 'mobiles'])]
         # Filter only products with images
@@ -553,5 +577,13 @@ def get_stats():
 # Run the server
 if __name__ == '__main__':
     import os
+    
+    # Try to process data files if they exist (for local development)
+    try:
+        load_and_process_data()
+    except Exception as e:
+        print(f"⚠ Warning: Could not process source data files: {e}")
+        print("  Continuing with existing processed files...")
+    
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, debug=False)
